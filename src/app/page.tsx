@@ -7,7 +7,7 @@ import Clicker from "@/components/game/Clicker";
 import UpgradeList from "@/components/game/UpgradeList";
 import PrestigeSection from "@/components/game/PrestigeSection";
 import LoadingScreen from "./loading";
-import { Award, Bot, Sparkles, Zap } from "lucide-react";
+import { Award, Bot, Zap } from "lucide-react";
 
 export default function Home() {
   const {
@@ -16,7 +16,6 @@ export default function Home() {
     handleGearClick,
     buyUpgrade,
     prestige,
-    updateUpgradeDescription,
   } = useGameState();
 
   if (loading) {
@@ -50,8 +49,6 @@ export default function Home() {
             upgrades={clickUpgrades}
             buyUpgrade={buyUpgrade}
             gears={gameState.gears}
-            gameState={gameState}
-            updateUpgradeDescription={updateUpgradeDescription}
           />
           <UpgradeList
             title="Automation"
@@ -59,8 +56,6 @@ export default function Home() {
             upgrades={idleUpgrades}
             buyUpgrade={buyUpgrade}
             gears={gameState.gears}
-            gameState={gameState}
-            updateUpgradeDescription={updateUpgradeDescription}
           />
           <PrestigeSection
             totalGears={gameState.totalGears}

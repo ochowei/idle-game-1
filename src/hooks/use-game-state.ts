@@ -18,7 +18,7 @@ const initialUpgrades: Upgrades = {
     costMultiplier: 1.15,
     type: "click",
     baseEffect: 1,
-    description: "",
+    description: "Increases gears per click.",
   },
   auto_spinner: {
     id: "auto_spinner",
@@ -29,7 +29,7 @@ const initialUpgrades: Upgrades = {
     costMultiplier: 1.2,
     type: "idle",
     baseEffect: 0.1,
-    description: "",
+    description: "Generates gears automatically.",
   },
   lubrication_system: {
     id: "lubrication_system",
@@ -40,7 +40,7 @@ const initialUpgrades: Upgrades = {
     costMultiplier: 1.18,
     type: "click",
     baseEffect: 5,
-    description: "",
+    description: "Further increases gears per click.",
   },
   assembly_line: {
     id: "assembly_line",
@@ -51,7 +51,7 @@ const initialUpgrades: Upgrades = {
     costMultiplier: 1.25,
     type: "idle",
     baseEffect: 1,
-    description: "",
+    description: "Increases automatic gear generation.",
   },
 };
 
@@ -105,6 +105,12 @@ export const useGameState = () => {
           for (const key in savedState.upgrades) {
             if (currentUpgrades[key]) {
               currentUpgrades[key] = { ...currentUpgrades[key], ...savedState.upgrades[key] };
+            }
+          }
+           // Make sure descriptions are not empty
+          for (const key in currentUpgrades) {
+            if (!currentUpgrades[key].description) {
+              currentUpgrades[key].description = initialUpgrades[key].description;
             }
           }
           savedState.upgrades = currentUpgrades;
@@ -216,17 +222,6 @@ export const useGameState = () => {
       };
     });
   }, []);
-
-  const updateUpgradeDescription = useCallback((upgradeId: string, description: string) => {
-      setGameState(prev => {
-        if (prev.upgrades[upgradeId] && prev.upgrades[upgradeId].description !== description) {
-            const newUpgrades = { ...prev.upgrades };
-            newUpgrades[upgradeId].description = description;
-            return { ...prev, upgrades: newUpgrades };
-        }
-        return prev;
-      });
-  }, []);
   
   const prestige = useCallback(() => {
     setGameState(prev => {
@@ -259,5 +254,5 @@ export const useGameState = () => {
     });
   }, [toast, saveGame]);
 
-  return { gameState, loading, handleGearClick, buyUpgrade, prestige, updateUpgradeDescription };
+  return { gameState, loading, handleGearClick, buyUpgrade, prestige };
 };
